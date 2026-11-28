@@ -15,15 +15,11 @@ export default function Navbar() {
   const isDark = theme === "dark";
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 20);
 
     window.addEventListener("scroll", onScroll);
 
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -37,13 +33,14 @@ export default function Navbar() {
               : "bg-[var(--color-navbar)] backdrop-blur-sm py-1 lg:py-3"
         }`}
     >
-      <nav className="max-w-6xl mx-auto px-6  flex items-center justify-between">
+      <nav className="w-full max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+
         {/* Logo */}
-        <a href="#home" className="relative group flex items-center">
+        <a href="#home" className="relative group flex items-center shrink-0">
           <img
             src={logo}
             alt="ऐश्वर्य - Aiswarya Pokharel"
-            className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 rounded-md"
+            className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 rounded-md"
           />
 
           <span className="absolute -bottom-1 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-[var(--color-secondary)] to-[var(--color-accent)] transition-all duration-300 rounded-full" />
@@ -59,9 +56,7 @@ export default function Navbar() {
                 className={`relative text-lg font-outfit font-bold transition-colors duration-200 group
                   ${
                     active === item.name
-                      ? isDark || scrolled
-                        ? "text-[var(--color-secondary)]"
-                        : "text-[var(--color-secondary)]"
+                      ? "text-[var(--color-secondary)]"
                       : isDark || scrolled
                         ? "text-white hover:text-[var(--color-secondary)]"
                         : "text-[var(--color-primary)] hover:text-[var(--color-secondary)]"
@@ -71,50 +66,50 @@ export default function Navbar() {
 
                 <span
                   className={`absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-[var(--color-secondary)] to-[var(--color-accent)] rounded-full transition-all duration-300
-                    ${
-                      active === item.name ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
+                    ${active === item.name ? "w-full" : "w-0 group-hover:w-full"}`}
                 />
               </a>
             </li>
           ))}
         </ul>
 
-        {/* Theme Toggle */}
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-          title={`Switch to ${isDark ? "light" : "dark"} mode`}
-          className={`w-9 h-9 flex items-center justify-center rounded-full transition-all duration-200
-    ${
-      isDark
-        ? "bg-white/10 text-yellow-300 hover:bg-white/20"
-        : scrolled
-          ? "bg-white/10 text-white hover:bg-white/20"
-          : "bg-[var(--color-secondary)]/10 text-[var(--color-primary)] hover:bg-[var(--color-secondary)]/20"
-    }`}
-        >
-          {isDark ? <FaSun size={16} /> : <FaMoon size={16} />}
-        </button>
+        {/* Right Controls */}
+        <div className="flex items-center gap-2 sm:gap-3">
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((previous) => !previous)}
-          className={`md:hidden w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200
-            ${
-              isDark
-                ? "bg-white/10 text-white hover:bg-white/20"
-                :  scrolled
-          ? "bg-white/10 text-white hover:bg-white/20"
-                : "bg-[var(--color-secondary)]/10 text-[var(--color-primary)] hover:bg-[var(--color-secondary)]/20"
-            }`}
-        >
-          {menuOpen ? <FaTimes size={16} /> : <FaBars size={16} />}
-        </button>
+          {/* Theme Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            title={`Switch to ${isDark ? "light" : "dark"} mode`}
+            className={`w-9 h-9 flex items-center justify-center rounded-full transition-all duration-200
+              ${
+                isDark
+                  ? "bg-white/10 text-yellow-300 hover:bg-white/20"
+                  : scrolled
+                    ? "bg-white/10 text-white hover:bg-white/20"
+                    : "bg-[var(--color-secondary)]/10 text-[var(--color-primary)] hover:bg-[var(--color-secondary)]/20"
+              }`}
+          >
+            {isDark ? <FaSun size={16} /> : <FaMoon size={16} />}
+          </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((previous) => !previous)}
+            className={`md:hidden w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200
+              ${
+                isDark || scrolled
+                  ? "bg-white/10 text-white hover:bg-white/20"
+                  : "bg-[var(--color-secondary)]/10 text-[var(--color-primary)] hover:bg-[var(--color-secondary)]/20"
+              }`}
+          >
+            {menuOpen ? <FaTimes size={16} /> : <FaBars size={16} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Navigation */}
@@ -125,14 +120,14 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className={`md:hidden w-48 absolute top-full right-4 z-50 text-center rounded-2xl backdrop-blur-md shadow-xl border
+            className={`md:hidden absolute top-full left-0 w-full z-50 backdrop-blur-md shadow-xl border-t
               ${
                 isDark
                   ? "bg-[var(--color-card)]/95 border-[var(--color-border)]"
-                  : "bg-[var(--color-surface)]/90 border-[var(--color-border)]"
+                  : "bg-[var(--color-surface)]/95 border-[var(--color-border)]"
               }`}
           >
-            <ul className="flex flex-col py-3">
+            <ul className="flex flex-col py-3 px-4">
               {navItems.map((item) => {
                 const Icon = item.icon;
 
@@ -144,14 +139,14 @@ export default function Navbar() {
                         setActive(item.name);
                         setMenuOpen(false);
                       }}
-                      className={`flex items-center gap-3 px-5 py-2.5 text-sm font-medium transition-colors duration-200
+                      className={`flex items-center gap-3 px-5 py-3 text-sm font-medium rounded-lg transition-colors duration-200
                         ${
                           active === item.name
                             ? "text-[var(--color-secondary)] bg-[var(--color-secondary)]/10"
                             : "text-[var(--color-text)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-secondary)]/5"
                         }`}
                     >
-                      <Icon size={14} />
+                      <Icon size={16} />
                       {item.name}
                     </a>
                   </li>
