@@ -1,3 +1,64 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+
+@import "tailwindcss";
+
+/* Enable Tailwind dark: variant using the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==============================
+   LIGHT THEME
+================================= */
+:root {
+  color-scheme: light;
+
+  --color-background: #EEEDEB;
+  --color-surface: #FFFFFF;
+  --color-navbar: #ede6d9;
+
+  --color-primary: #0B2E33;
+  --color-secondary: #924399;
+  --color-accent: #007B7B;
+
+  --color-text: #0B2E33;
+  --color-muted: #64748B;
+
+  --color-border: #E5E7EB;
+  --color-card: #FFFFFF;
+}
+
+/* ==============================
+   DARK THEME
+================================= */
+.dark {
+  color-scheme: dark;
+
+  --color-background: #17151B;
+  --color-surface: #211B27;
+  --color-navbar: #211B27;
+
+  --color-primary: #D48FD8;
+  --color-secondary: #D48FD8;
+  --color-accent: #007B7B;
+
+  --color-text: #FFFFFF;
+  --color-muted: #A1A1AA;
+
+  --color-border: #3A3342;
+  --color-card: #26222B;
+}
+
+/* ==============================
+   GLOBAL STYLES
+================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
