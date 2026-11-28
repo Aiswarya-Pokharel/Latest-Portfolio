@@ -295,7 +295,7 @@ export default function Contact() {
               disabled={sending}
               className="w-full py-2.5 sm:py-3 rounded-lg text-white
                 text-sm sm:text-base font-semibold tracking-[1px]
-                bg-[var(--color-secondary)]
+                bg-[#007b7b]
                 hover:opacity-90 active:scale-[0.98]
                 transition-all duration-200
                 disabled:opacity-60 disabled:cursor-not-allowed"
